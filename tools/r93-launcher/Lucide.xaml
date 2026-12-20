@@ -1,0 +1,15 @@
+<!-- Lucide v1.94.0 paths converted to WPF geometry. See Lucide.LICENSE. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Geometry x:Key="chevron-down">M6 9l6 6 6-6</Geometry>
+    <Geometry x:Key="circle-alert">M 2,12 a10,10 0 1 0 20,0 a10,10 0 1 0 -20,0Z M12,8L12,12 M12,16L12.01,16</Geometry>
+    <Geometry x:Key="circle-check">M 2,12 a10,10 0 1 0 20,0 a10,10 0 1 0 -20,0Z M16 9l-5.5 5.5L8 12</Geometry>
+    <Geometry x:Key="disc">M 2,12 a10,10 0 1 0 20,0 a10,10 0 1 0 -20,0Z M 10,12 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0Z</Geometry>
+    <Geometry x:Key="folder-open">M6 14l1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2</Geometry>
+    <Geometry x:Key="folder">M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z</Geometry>
+    <Geometry x:Key="languages">M5 8l6 6 M4 14l6-6 2-3 M2 5h12 M7 2h1 M22 22l-5-10-5 10 M14 18h6</Geometry>
+    <Geometry x:Key="package-check">M12 22V12 M16 17l2 2 4-4 M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753 M3.29 7 12 12l8.71-5 M7.5 4.27l8.997 5.148</Geometry>
+    <Geometry x:Key="package">M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z M12 22V12 M3.29 7 12 12 20.71 7 M7.5 4.27l9 5.15</Geometry>
+    <Geometry x:Key="shield-check">M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z M9 12l2 2 4-4</Geometry>
+    <Geometry x:Key="x">M18 6 6 18 M6 6l12 12</Geometry>
+</ResourceDictionary>

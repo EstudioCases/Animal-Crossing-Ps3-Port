@@ -1,123 +1,51 @@
-# Animal Crossing GC PS3 Port
-<img width="3840" height="2013" alt="image" src="https://github.com/user-attachments/assets/2eb54180-8b64-43d9-ab90-5439c89437e0" />
+# Animal Crossing for PS3 · R93
 
-Last update, late 09/05: Current Progress Status
+**[Download the Windows x64 kit / Descargar el kit](https://github.com/EstudioCases/Animal-Crossing-Ps3-Port/releases/download/R93/EstudioCases-ACGC-PS3-R93-Windows-x64.zip)** · [SHA-256](https://github.com/EstudioCases/Animal-Crossing-Ps3-Port/releases/download/R93/EstudioCases-ACGC-PS3-R93-Windows-x64.zip.sha256) · [Release notes](https://github.com/EstudioCases/Animal-Crossing-Ps3-Port/releases/tag/R93)
 
-Significant progress has been made.
+Build the R93 PS3 package on your own PC from your **US and European GameCube discs**. The kit includes the EstudioCases launcher, the command-line builder and the precompiled R93 resources. It does not include either disc image or the finished PKG.
 
-Previously:
-The game crashed very early during the second frame (JW_EndFrame).
-This indicated a basic engine or render loop issue.
+<img src="tools/r93-launcher/launcher.png" width="728" alt="EstudioCases R93 launcher with US and European disc selectors, output location and Build PKG button">
 
-Now:
-System initialization completes.
-Audio initialization completes.
-Initial menu setup completes.
-Memory arena (48 MB) is allocated.
-Filesystem and resources are loading.
-The module /foresta.rel.szs is successfully loaded.
-Execution proceeds into game logic.
-new 09/05: Dualshock 3 gamepad working well, now main character partial rendering. 
-update 03.05:
-In private, logos try to show and games shows real performance but with corrupted graphics:
-<img width="3837" height="1960" alt="{5D20EBC0-4490-4D82-9F4B-30FFC08F64EF}" src="https://github.com/user-attachments/assets/39aa5e2f-bf7b-4872-a210-2404ddb92b5b" />
+## Quick start
 
+Windows x64, .NET Framework 4.8 and 2 GB of free space on the output drive, in addition to the two disc images. No separate Python installation, PS3 SDK or online service is needed to build the package.
 
-Current Failure Point
+1. Download **`EstudioCases-ACGC-PS3-R93-Windows-x64.zip`**, not GitHub's automatic source archive. Extract the entire ZIP into a writable folder.
+2. Open **`EstudioCases-R93.exe`**. Leave the `R93` folder beside it. Drag both images into the window in either order, or select them with the file pickers.
+3. Choose a destination and click **Build PKG**. Wait for the SHA-256 check to finish, then open the output folder. The default name is `ACGCPS3-R93.pkg`. Existing packages are not overwritten.
 
-The crash now occurs after loading the REL module (foresta.rel.szs), during execution of module-related code.
+The launcher follows your Windows interface language and can be switched at the top right. The **game** follows the PS3 language setting independently of the launcher.
 
-This indicates:
-The core engine is now running correctly.
-The failure is happening in dynamic module handling, not base systems.
-New update 01/05/2026 the game dead in the second frame, but is booting on ps3 real hardware and in the RPCS3 EMU. 
-Work-in-progress PS3 homebrew port of Animal Crossing (GameCube), based on the
-existing decompilation and native port work.
+| Language | Getting started |
+| --- | --- |
+| Español | Extrae todo el ZIP, abre `EstudioCases-R93.exe` y arrastra las dos ISO originales. Elige la ruta, pulsa **Crear PKG** y espera la verificación. |
+| Français | Extrayez tout le ZIP, ouvrez `EstudioCases-R93.exe` et déposez les deux ISO originales dans la fenêtre. Choisissez la destination, puis **Créer le PKG**. |
+| Deutsch | ZIP vollständig entpacken, `EstudioCases-R93.exe` öffnen und beide Original-ISOs ins Fenster ziehen. Ziel wählen und **PKG erstellen** anklicken. |
+| Italiano | Estrai tutto lo ZIP, apri `EstudioCases-R93.exe` e trascina le due ISO originali nella finestra. Scegli la destinazione e premi **Crea PKG**. |
 
-This repository is structured as a porting workspace:
+## Disc requirements
 
-- `src/` and `include/` contain the decompiled game code inherited from the
-  base project.
-- `pc/` is kept as a working native-port reference for platform replacements.
-- `ps3/` is the new PS3 platform layer and packaging workspace.
+Use your own unmodified **revision 0** GameCube images in `.iso` or `.gcm` format, **1,459,978,240 bytes each**. The launcher identifies each image by its header. The builder checks the full contents, so renaming a different revision or a compressed file will not work.
 
-No commercial game assets, disc images or extracted copyrighted files belong in
-this repository. A legally owned copy of the game is required at runtime once
-disc loading is implemented.
+| Disc | ID | SHA-256 |
+| --- | --- | --- |
+| USA · NTSC | `GAFE01` | `ca870a9c11ae26cd4d3fb94befd7ecbd075c36244589061d22e3ddc4552dc379` |
+| Europe · PAL | `GAFP01` | `d2772f13031b283384ff9308e2546c3e0761745088e2ee13eba9f6f6d7f9d46e` |
 
-## Current Status
+**Expected R93 PKG:** 1,008,772,976 bytes, SHA-256 `fb9c81cfc614af54a90239268674b4d69bff77b0c64d59fa171ca388fe44ce4a`. This is the hash of the generated PKG, not of the ZIP.
 
-The PS3 side contains a bootstrap `.pkg` target plus an experimental full-game
-CMake target. The bootstrap is meant to validate:
-
-- PSL1GHT toolchain detection.
-- PPU ELF build.
-- EBOOT/SELF/pkg pipeline, depending on the package tools installed with the
-  SDK.
-
-The following game-facing replacements now exist under `ps3/src/`: OS/timing,
-VI frame pacing, PAD facade, DVD/disc-image loading, CARD/GCI save handling,
-ARAM, matrix/math, first-pass PSL1GHT audio, first-pass RSX display setup with
-software GX primitive rasterization, and misc Dolphin SDK stubs.
-
-It does not run the full game yet. The current GX backend is intentionally
-limited: it can initialize RSX display buffers, draw simple direct GX
-primitives into the framebuffer, and sample a few basic linear texture formats,
-but it does not implement real TEV, GameCube tiled/CMPR texture decoding,
-display-list decoding, depth, or a real RSX GPU pipeline. The audio and
-controller layers are wired to PSL1GHT APIs but still need hardware
-verification against an installed SDK and a real console.
-
-## Build PS3 Bootstrap
-
-Install PSL1GHT and make sure the environment exposes:
-
-- `PSL1GHT`
-- `ppu-gcc` or `powerpc64-ps3-elf-gcc`
-- `make`
-- the PSL1GHT package/self tools
-
-Then run one of:
-
-```sh
-./build_ps3.sh
-```
+To check the downloaded ZIP in PowerShell, compare the result with the [published checksum](https://github.com/EstudioCases/Animal-Crossing-Ps3-Port/releases/download/R93/EstudioCases-ACGC-PS3-R93-Windows-x64.zip.sha256):
 
 ```powershell
-.\build_ps3.ps1
+Get-FileHash .\EstudioCases-ACGC-PS3-R93-Windows-x64.zip -Algorithm SHA256
 ```
 
-The output location depends on PSL1GHT's `ppu_rules`, normally under
-`ps3/build/`.
+For help, include the launcher message, your Windows version and the disc IDs in an issue. Do not upload ISO files, extracted game content or the resulting PKG.
 
-To try the experimental full-game CMake build instead of the bootstrap:
+## Source and credits
 
-```powershell
-.\build_ps3.ps1 -FullGame
-```
+- [Launcher source, build instructions and tests](tools/r93-launcher/README.md). The release also includes the local command-line builder's source under `R93/src`.
+- [Early PS3 development notes and screenshots](docs/ps3-early-development.md). The older platform code in this repository is a development reference, not a complete source build of R93. The downloadable kit uses the precompiled port with linked runtime components.
+- **PS3 port, launcher and HD textures:** EstudioCases. Based on the work of ACreTeam and FlyingMeta. See `R93/CREDITOS.txt`, `R93/licencias/` and `Lucide.LICENSE` in the kit for credits and notices.
 
-```sh
-ACGC_PS3_FULL_GAME=1 ./build_ps3.sh
-```
-
-## Porting Plan
-
-Read [ps3/README.md](ps3/README.md) and [ps3/PORTING.md](ps3/PORTING.md).
-
-The remaining practical order is:
-
-1. Prove the bootstrap package launches on a PS3.
-2. Verify `ps3_disc.c`, `ps3_dvd.c`, `ps3_card.c`, `ps3_pad.c` and
-   `ps3_audio.c` on hardware.
-3. Replace the software GX raster fallback with a real RSX texture/TEV/depth
-   renderer.
-4. Iterate on the experimental full-game CMake target until it compiles and
-   links with the installed SDK.
-5. Add a final full-game `.pkg` packaging target once the EBOOT is stable.
-   <img width="1534" height="503" alt="image" src="https://github.com/user-attachments/assets/52d3aa00-f45c-4c61-ad92-ff9a9d28874e" />
-
-
-## PC Reference Build
-
-The copied `pc/` directory remains useful as a reference for which Dolphin SDK
-systems were replaced. It is not the PS3 target.
+Unofficial fan project. Not affiliated with or endorsed by Nintendo or Sony. Original game content and trademarks belong to their respective owners.

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<strings>
+  <s id="heading" es="Crear PKG de Animal Crossing" en="Build Animal Crossing PKG" fr="Créer le PKG Animal Crossing" de="Animal Crossing-PKG erstellen" it="Crea il PKG di Animal Crossing" />
+  <s id="subtitle" es="Arrastra las dos imágenes originales de GameCube o selecciónalas aquí." en="Drop both original GameCube disc images here or select them below." fr="Déposez ici les deux images de disque GameCube originales ou sélectionnez-les ci-dessous." de="Beide originalen GameCube-Abbilder hier ablegen oder unten auswählen." it="Trascina qui le due immagini originali dei dischi GameCube o selezionale qui sotto." />
+  <s id="us" es="EE. UU. · NTSC" en="USA · NTSC" fr="États-Unis · NTSC" de="USA · NTSC" it="USA · NTSC" />
+  <s id="pal" es="Europa · PAL" en="Europe · PAL" fr="Europe · PAL" de="Europa · PAL" it="Europa · PAL" />
+  <s id="empty" es="ISO o GCM · Revisión 0" en="ISO or GCM · Revision 0" fr="ISO ou GCM · Révision 0" de="ISO oder GCM · Revision 0" it="ISO o GCM · Revisione 0" />
+  <s id="pick" es="Seleccionar" en="Select" fr="Choisir" de="Auswählen" it="Seleziona" />
+  <s id="change" es="Cambiar" en="Change" fr="Modifier" de="Ändern" it="Cambia" />
+  <s id="clear" es="Quitar disco" en="Remove disc" fr="Retirer le disque" de="Disc entfernen" it="Rimuovi disco" />
+  <s id="language" es="Idioma de la aplicación" en="App language" fr="Langue de l’application" de="Sprache der App" it="Lingua dell’app" />
+  <s id="file" es="Archivo de salida" en="Output file" fr="Fichier de sortie" de="Ausgabedatei" it="File di destinazione" />
+  <s id="save" es="Guardar como" en="Save as" fr="Enregistrer sous" de="Speichern unter" it="Salva con nome" />
+  <s id="create" es="Crear PKG" en="Build PKG" fr="Créer le PKG" de="PKG erstellen" it="Crea PKG" />
+  <s id="cancel" es="Cancelar" en="Cancel" fr="Annuler" de="Abbrechen" it="Annulla" />
+  <s id="cancelling" es="Cancelando…" en="Cancelling…" fr="Annulation…" de="Abbruch läuft…" it="Annullamento…" />
+  <s id="stop" es="¿Cancelar la creación del PKG?" en="Cancel the PKG build?" fr="Annuler la création du PKG ?" de="PKG-Erstellung abbrechen?" it="Annullare la creazione del PKG?" />
+  <s id="cancelled" es="Creación cancelada." en="Build cancelled." fr="Création annulée." de="Erstellung abgebrochen." it="Creazione annullata." />
+  <s id="open" es="Abrir carpeta" en="Open folder" fr="Ouvrir le dossier" de="Ordner öffnen" it="Apri cartella" />
+  <s id="done" es="PKG R93 verificado" en="R93 PKG verified" fr="PKG R93 vérifié" de="R93-PKG geprüft" it="PKG R93 verificato" />
+  <s id="match" es="El archivo coincide con la versión original." en="The file matches the original release." fr="Le fichier correspond à la version originale." de="Die Datei entspricht der Originalversion." it="Il file corrisponde alla versione originale." />
+  <s id="idle" es="Selecciona ambos discos" en="Select both discs" fr="Sélectionnez les deux disques" de="Beide Discs auswählen" it="Seleziona entrambi i dischi" />
+  <s id="needUSA" es="Falta el disco de EE. UU." en="Select the USA disc" fr="Il manque le disque américain" de="US-Disc fehlt" it="Manca il disco USA" />
+  <s id="needPAL" es="Falta el disco europeo" en="Select the European disc" fr="Il manque le disque européen" de="Europäische Disc fehlt" it="Manca il disco europeo" />
+  <s id="ready" es="Listo para comprobar los discos" en="Ready to verify both discs" fr="Prêt à vérifier les deux disques" de="Bereit zur Prüfung der beiden Discs" it="Pronto a verificare i dischi" />
+  <s id="spaceHint" es="Proceso local · 2 GB libres necesarios" en="Local build · 2 GB free space required" fr="Création locale · 2 Go d’espace libre requis" de="Lokale Erstellung · 2 GB freier Speicher nötig" it="Creazione locale · Servono 2 GB liberi" />
+  <s id="progress" es="Paso {0} de 6" en="Step {0} of 6" fr="Étape {0} sur 6" de="Schritt {0} von 6" it="Fase {0} di 6" />
+  <s id="phase0" es="Comprobando el generador R93…" en="Checking the R93 builder…" fr="Vérification du générateur R93…" de="R93-Generator wird geprüft…" it="Verifica del generatore R93…" />
+  <s id="phase1" es="Comprobando los recursos HD…" en="Checking HD resources…" fr="Vérification des ressources HD…" de="HD-Ressourcen werden geprüft…" it="Verifica delle risorse HD…" />
+  <s id="phase2" es="Validando los discos originales…" en="Validating original discs…" fr="Validation des disques originaux…" de="Original-Discs werden validiert…" it="Convalida dei dischi originali…" />
+  <s id="phase3" es="Preparando los recursos de EE. UU.…" en="Preparing USA assets…" fr="Préparation des ressources américaines…" de="US-Spieldaten werden vorbereitet…" it="Preparazione dei dati USA…" />
+  <s id="phase4" es="Convirtiendo los cinco idiomas…" en="Converting all five languages…" fr="Conversion des cinq langues…" de="Fünf Sprachen werden konvertiert…" it="Conversione delle cinque lingue…" />
+  <s id="phase5" es="Preparando el motor y los controles…" en="Preparing the engine and controls…" fr="Préparation du moteur et des commandes…" de="Engine und Steuerung werden vorbereitet…" it="Preparazione del motore e dei comandi…" />
+  <s id="phase6" es="Generando el PKG…" en="Building the PKG…" fr="Création du PKG…" de="PKG wird erstellt…" it="Creazione del PKG…" />
+  <s id="phase7" es="Verificando el PKG final…" en="Verifying the final PKG…" fr="Vérification du PKG final…" de="Fertiges PKG wird geprüft…" it="Verifica del PKG finale…" />
+  <s id="phase8" es="Comprobando la ISO de EE. UU.…" en="Checking the USA image…" fr="Vérification du disque américain…" de="US-Abbild wird geprüft…" it="Verifica dell’immagine USA…" />
+  <s id="phase9" es="Comprobando la ISO europea…" en="Checking the European image…" fr="Vérification du disque européen…" de="Europäisches Abbild wird geprüft…" it="Verifica dell’immagine europea…" />
+  <s id="details" es="Detalles técnicos" en="Technical details" fr="Détails techniques" de="Technische Details" it="Dettagli tecnici" />
+  <s id="format" es="Elige archivos .iso o .gcm sin comprimir." en="Choose uncompressed .iso or .gcm files." fr="Choisissez des fichiers .iso ou .gcm non compressés." de="Unkomprimierte .iso- oder .gcm-Dateien wählen." it="Scegli file .iso o .gcm non compressi." />
+  <s id="discSize" es="Se requiere una imagen completa de 1.459.978.240 bytes." en="Use a full 1,459,978,240-byte disc image." fr="Utilisez une image complète de 1 459 978 240 octets." de="Vollständiges Abbild mit 1.459.978.240 Bytes erforderlich." it="Serve un’immagine completa di 1.459.978.240 byte." />
+  <s id="region" es="Disco no reconocido. Usa GAFE01 o GAFP01." en="Unknown disc. Use GAFE01 or GAFP01." fr="Disque inconnu. Utilisez GAFE01 ou GAFP01." de="Unbekannte Disc. GAFE01 oder GAFP01 verwenden." it="Disco sconosciuto. Usa GAFE01 o GAFP01." />
+  <s id="duplicate" es="Hay dos discos de la misma región. Elige uno de cada región." en="Duplicate region. Select one disc from each region." fr="Deux disques de la même région. Sélectionnez-en un de chaque région." de="Doppelte Region. Je eine Disc pro Region wählen." it="Due dischi della stessa regione. Scegline uno per regione." />
+  <s id="revision" es="Esta edición no sirve. Se necesita la revisión 0." en="Unsupported release. Revision 0 is required." fr="Édition incompatible. La révision 0 est requise." de="Diese Ausgabe wird nicht unterstützt. Revision 0 ist nötig." it="Edizione non compatibile. Serve la revisione 0." />
+  <s id="checksum" es="La copia no coincide con los discos originales." en="The images do not match the original discs." fr="Les images ne correspondent pas aux disques originaux." de="Abbilder stimmen nicht mit den Originalen überein." it="Le immagini non corrispondono ai dischi originali." />
+  <s id="badUSA" es="La copia de EE. UU. no coincide con GAFE01, revisión 0." en="USA copy does not match GAFE01 revision 0." fr="La copie américaine ne correspond pas à GAFE01 révision 0." de="US-Kopie entspricht nicht GAFE01, Revision 0." it="La copia USA non corrisponde a GAFE01, revisione 0." />
+  <s id="badPAL" es="La copia europea no coincide con GAFP01, revisión 0." en="European copy does not match GAFP01 revision 0." fr="La copie européenne ne correspond pas à GAFP01 révision 0." de="Europäische Kopie entspricht nicht GAFP01, Revision 0." it="La copia europea non corrisponde a GAFP01, revisione 0." />
+  <s id="missingKit" es="Falta el generador o R93.recursos. Extrae el ZIP completo." en="Builder or R93.recursos missing. Extract the entire ZIP." fr="Générateur ou R93.recursos absent. Extrayez tout le ZIP." de="Generator oder R93.recursos fehlt. ZIP vollständig entpacken." it="Manca il generatore o R93.recursos. Estrai tutto lo ZIP." />
+  <s id="badKit" es="Los archivos de R93 no coinciden. Extrae de nuevo el ZIP original." en="R93 files do not match. Extract the original ZIP again." fr="Fichiers R93 incorrects. Extrayez à nouveau le ZIP original." de="R93-Dateien stimmen nicht überein. Original-ZIP erneut entpacken." it="I file R93 non corrispondono. Estrai di nuovo lo ZIP originale." />
+  <s id="exists" es="El archivo ya existe. Elige otro nombre o carpeta." en="File already exists. Choose a different name or folder." fr="Le fichier existe déjà. Choisissez un autre nom ou dossier." de="Datei existiert bereits. Anderen Namen oder Ordner wählen." it="Il file esiste già. Scegli un altro nome o percorso." />
+  <s id="destination" es="No se puede escribir aquí. Elige otra carpeta." en="Cannot write here. Choose another folder." fr="Écriture impossible ici. Choisissez un autre dossier." de="Schreiben nicht möglich. Anderen Ordner auswählen." it="Impossibile scrivere qui. Scegli un’altra cartella." />
+  <s id="badOutput" es="El archivo de destino debe terminar en .pkg." en="The output file name must end in .pkg." fr="Le fichier de sortie doit se terminer par .pkg." de="Die Ausgabedatei muss auf .pkg enden." it="Il file di destinazione deve terminare in .pkg." />
+  <s id="space" es="Se necesitan 2 GB libres en la unidad de destino." en="The destination drive needs 2 GB of free space." fr="Il faut 2 Go d’espace libre sur le disque de destination." de="Auf dem Ziellaufwerk sind 2 GB freier Speicher nötig." it="Servono 2 GB liberi sull’unità di destinazione." />
+  <s id="verification" es="El PKG no coincide con R93. No se ha guardado." en="The PKG did not match R93. Nothing was saved." fr="Le PKG ne correspond pas à R93. Aucun fichier enregistré." de="PKG stimmt nicht mit R93 überein. Nichts gespeichert." it="Il PKG non corrisponde alla R93. Nessun file salvato." />
+  <s id="engineError" es="No se pudo crear el PKG. Consulta los detalles." en="Could not build the PKG. See details." fr="Échec de la création du PKG. Consultez les détails." de="PKG nicht erstellt. Siehe Details." it="Creazione del PKG non riuscita. Vedi dettagli." />
+  <s id="readError" es="No se puede abrir el archivo. Comprueba la ruta y los permisos." en="Cannot open the file. Check its location and permissions." fr="Ouverture impossible. Vérifiez le chemin et les autorisations." de="Datei nicht lesbar. Pfad und Berechtigungen prüfen." it="Impossibile aprire il file. Verifica percorso e permessi." />
+  <s id="rename" es="Se ha elegido otro nombre para no sobrescribir un PKG existente." en="A new name was selected to keep the existing PKG." fr="Un autre nom a été choisi pour conserver le PKG existant." de="Zum Schutz des vorhandenen PKG wurde ein anderer Name gewählt." it="È stato scelto un altro nome per conservare il PKG esistente." />
+</strings>

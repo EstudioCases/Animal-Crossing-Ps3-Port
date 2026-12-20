@@ -1,0 +1,200 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="EstudioCases  |  Animal Crossing • PS3 R93"
+        Width="744" MinWidth="616" SizeToContent="Height" WindowStartupLocation="CenterScreen"
+        Background="#FAFCFB" Foreground="#162F2B" UseLayoutRounding="True"
+        FontFamily="Segoe UI" FontSize="14" TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="Grayscale" AllowDrop="True">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="Background" Value="#F4F9F6"/>
+            <Setter Property="Foreground" Value="#105643"/>
+            <Setter Property="BorderBrush" Value="#C0D6CC"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Box" CornerRadius="6" Background="{TemplateBinding Background}"
+                                Padding="{TemplateBinding Padding}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="1">
+                            <Grid>
+                                <Border x:Name="Tint" Margin="-2" CornerRadius="5"/>
+                                <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Box" Property="BorderBrush" Value="#329578"/>
+                                <Setter TargetName="Tint" Property="Background" Value="#0B007059"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Box" Property="Opacity" Value=".72"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Box" Property="BorderBrush" Value="#0868D2"/>
+                                <Setter TargetName="Box" Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Box" Property="Opacity" Value=".52"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="Path">
+            <Setter Property="Stroke" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+            <Setter Property="StrokeThickness" Value="1.8"/>
+            <Setter Property="StrokeLineJoin" Value="Round"/>
+            <Setter Property="StrokeStartLineCap" Value="Round"/>
+            <Setter Property="StrokeEndLineCap" Value="Round"/>
+        </Style>
+        <Style x:Key="Hint" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#50665F"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+            <Setter Property="Margin" Value="0,3,8,0"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+        <Style x:Key="RowName" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="15"/>
+        </Style>
+        <Style x:Key="Row" TargetType="Border">
+            <Setter Property="BorderBrush" Value="#D6E3DD"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="7"/>
+            <Setter Property="Padding" Value="14,11"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+            <Setter Property="Background" Value="White"/>
+        </Style>
+        <Style x:Key="Remove" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Width" Value="32"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="0,0,7,0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#657772"/>
+        </Style>
+    </Window.Resources>
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Focusable="False">
+        <Grid x:Name="Page" Background="#FAFCFB">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <DockPanel Background="#103C31" Height="76" LastChildFill="True">
+                <Button x:Name="Language" DockPanel.Dock="Right" Margin="12,0,28,0" Padding="12,0"
+                        Foreground="White" Background="#204F42" BorderBrush="#4C7167">
+                    <StackPanel Orientation="Horizontal">
+                        <Viewbox Width="19" Height="19"><Path Width="24" Height="24" Data="{DynamicResource languages}"/></Viewbox>
+                        <TextBlock x:Name="LanguageText" Margin="8,0" VerticalAlignment="Center"/>
+                        <Viewbox Width="16" Height="16"><Path Width="24" Height="24" Data="{DynamicResource chevron-down}"/></Viewbox>
+                    </StackPanel>
+                </Button>
+                <StackPanel Orientation="Horizontal" Margin="28,0,0,0">
+                    <Ellipse x:Name="Brand" Width="44" Height="44" Stroke="#FCC63A" StrokeThickness="1.5" Fill="#FFCB40"/>
+                    <TextBlock Text="EstudioCases" Foreground="White" FontSize="22" FontWeight="Bold"
+                               VerticalAlignment="Center" Margin="11,0,0,0"/>
+                    <Border Background="#53776B" Width="1" Height="23" Margin="17,0"/>
+                    <TextBlock Text="PS3  /  R93" Foreground="#FFE18A" FontWeight="SemiBold"
+                               VerticalAlignment="Center" FontSize="14"/>
+                </StackPanel>
+            </DockPanel>
+            <StackPanel Grid.Row="1" Margin="28,23,28,20">
+                <DockPanel Margin="0,0,0,21">
+                    <Border DockPanel.Dock="Right" Width="137" Height="76" CornerRadius="7" Margin="16,0,0,0" x:Name="Cover"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="Heading" FontWeight="Bold" FontSize="27" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="Subtitle" Foreground="#4F6962" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </DockPanel>
+                <Border Style="{StaticResource Row}" x:Name="USRow">
+                    <DockPanel>
+                        <Button x:Name="USPick" DockPanel.Dock="Right">
+                            <StackPanel Orientation="Horizontal">
+                                <Viewbox Width="18" Height="18"><Path Width="24" Height="24" Data="{DynamicResource folder-open}"/></Viewbox>
+                                <TextBlock x:Name="USPickText" Margin="8,0,0,0"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="USClear" DockPanel.Dock="Right" Style="{StaticResource Remove}" Visibility="Collapsed">
+                            <Viewbox Width="18" Height="18"><Path Width="24" Height="24" Data="{DynamicResource x}"/></Viewbox>
+                        </Button>
+                        <Viewbox Width="30" Height="30" Margin="2,0,15,0"><Path x:Name="USDisc" Width="24" Height="24" Stroke="#2D765F" Data="{DynamicResource disc}"/></Viewbox>
+                        <StackPanel VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock x:Name="USName" Style="{StaticResource RowName}"/>
+                                <TextBlock Text="GAFE01" Margin="12,0,0,0" FontSize="12" FontFamily="Consolas" Foreground="#5C756C" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <TextBlock x:Name="USFile" Style="{StaticResource Hint}"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+                <Border Style="{StaticResource Row}" x:Name="PALRow">
+                    <DockPanel>
+                        <Button x:Name="PALPick" DockPanel.Dock="Right">
+                            <StackPanel Orientation="Horizontal">
+                                <Viewbox Width="18" Height="18"><Path Width="24" Height="24" Data="{DynamicResource folder-open}"/></Viewbox>
+                                <TextBlock x:Name="PALPickText" Margin="8,0,0,0"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="PALClear" DockPanel.Dock="Right" Style="{StaticResource Remove}" Visibility="Collapsed">
+                            <Viewbox Width="18" Height="18"><Path Width="24" Height="24" Data="{DynamicResource x}"/></Viewbox>
+                        </Button>
+                        <Viewbox Width="30" Height="30" Margin="2,0,15,0"><Path x:Name="PALDisc" Width="24" Height="24" Stroke="#2D765F" Data="{DynamicResource disc}"/></Viewbox>
+                        <StackPanel VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock x:Name="PALName" Style="{StaticResource RowName}"/>
+                                <TextBlock Text="GAFP01" Margin="12,0,0,0" FontSize="12" FontFamily="Consolas" Foreground="#5C756C" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <TextBlock x:Name="PALFile" Style="{StaticResource Hint}"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+                <DockPanel Margin="0,12,0,0">
+                    <Button DockPanel.Dock="Right" x:Name="Save" Padding="13,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Viewbox Width="18" Height="18"><Path Width="24" Height="24" Data="{DynamicResource folder}"/></Viewbox>
+                            <TextBlock x:Name="SaveText" Margin="8,0,0,0"/>
+                        </StackPanel>
+                    </Button>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="FileTitle" Style="{StaticResource RowName}"/>
+                        <TextBlock x:Name="FilePath" Style="{StaticResource Hint}" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                </DockPanel>
+            </StackPanel>
+            <Border Grid.Row="2" Background="#EFF6F2" BorderThickness="0,1,0,0" BorderBrush="#D5E4DD" Padding="28,19,28,22">
+                <StackPanel>
+                    <DockPanel>
+                        <Button x:Name="Action" DockPanel.Dock="Right" Height="46" Foreground="White"
+                                Background="#07644A" BorderBrush="#07644A" Margin="14,0,0,0" Padding="19,0" IsDefault="True">
+                            <StackPanel Orientation="Horizontal">
+                                <Viewbox Width="21" Height="21"><Path x:Name="ActionIcon" Width="24" Height="24" Data="{DynamicResource package}"/></Viewbox>
+                                <TextBlock x:Name="ActionText" VerticalAlignment="Center" FontSize="15" Margin="9,0,0,0"/>
+                            </StackPanel>
+                        </Button>
+                        <Viewbox Width="23" Height="23" Margin="0,0,12,0"><Path x:Name="StatusIcon" Stroke="#176B51" Width="24" Height="24" Data="{DynamicResource shield-check}"/></Viewbox>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock x:Name="Status" TextWrapping="Wrap" FontWeight="SemiBold" AutomationProperties.LiveSetting="Polite"/>
+                            <TextBlock x:Name="Detail" TextWrapping="Wrap" FontSize="13" Foreground="#536B63" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <ProgressBar x:Name="Bar" Height="7" Margin="0,15,0,0" BorderThickness="0" Foreground="#087958"
+                                 Background="#CFDFD7" Maximum="100" Visibility="Collapsed"/>
+                    <TextBox x:Name="Digest" IsReadOnly="True" BorderThickness="0" Background="Transparent" Foreground="#235147"
+                             FontFamily="Consolas" FontSize="12" Margin="0,10,0,0" Visibility="Collapsed" TextWrapping="Wrap"/>
+                    <Expander x:Name="Details" Margin="0,10,0,0" Visibility="Collapsed" FontSize="13">
+                        <TextBox x:Name="Error" BorderThickness="0" Background="Transparent" MaxHeight="88"
+                                 IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+                    </Expander>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</Window>
