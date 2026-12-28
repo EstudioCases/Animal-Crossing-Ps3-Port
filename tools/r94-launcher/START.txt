@@ -1,38 +1,38 @@
-EstudioCases  /  Animal Crossing · PS3 R93
+EstudioCases  /  Animal Crossing · PS3 R94
 ==========================================
 
 ESPAÑOL
-Extrae el ZIP entero. Abre EstudioCases-R93.exe y deja la carpeta R93 a su lado.
+Extrae el ZIP entero. Abre EstudioCases-R94.exe y deja la carpeta R94 a su lado.
 Arrastra tus dos ISO originales a la ventana y pulsa «Crear PKG».
 Puedes elegir dónde guardar el archivo. El idioma del juego depende de la PS3.
 
 ENGLISH
-Extract the entire ZIP. Open EstudioCases-R93.exe with the R93 folder beside it.
+Extract the entire ZIP. Open EstudioCases-R94.exe with the R94 folder beside it.
 Drop both of your original disc images into the window and select "Build PKG".
 Choose where to save the file. The game language follows the PS3 settings.
 
 FRANÇAIS
-Extrayez tout le ZIP. Ouvrez EstudioCases-R93.exe en laissant le dossier R93 à côté.
+Extrayez tout le ZIP. Ouvrez EstudioCases-R94.exe en laissant le dossier R94 à côté.
 Déposez vos deux ISO originales dans la fenêtre et cliquez sur « Créer le PKG ».
 Choisissez la destination. Le jeu utilise la langue de la PS3.
 
 DEUTSCH
-Das ZIP vollständig entpacken. Den Ordner R93 neben EstudioCases-R93.exe belassen.
+Das ZIP vollständig entpacken. Den Ordner R94 neben EstudioCases-R94.exe belassen.
 Die EXE öffnen, beide Original-ISOs ins Fenster ziehen und „PKG erstellen“ wählen.
 Der Speicherort ist frei wählbar. Das Spiel übernimmt die Sprache der PS3.
 
 ITALIANO
-Estrai tutto lo ZIP. Apri EstudioCases-R93.exe lasciando la cartella R93 accanto.
+Estrai tutto lo ZIP. Apri EstudioCases-R94.exe lasciando la cartella R94 accanto.
 Trascina le due ISO originali nella finestra e seleziona «Crea PKG».
 Scegli dove salvare il file. Il gioco usa la lingua della PS3.
 
 Windows x64 · .NET Framework 4.8 · 2 GB
 GameCube ISO/GCM · USA GAFE01 + Europe GAFP01 · Rev. 0
 1 459 978 240 bytes / ISO
-ACGCPS3-R93.pkg · 1 008 772 976 bytes
-SHA-256: fb9c81cfc614af54a90239268674b4d69bff77b0c64d59fa171ca388fe44ce4a
+ACGCPS3-R94.pkg · 1 008 773 040 bytes
+SHA-256: e296ab6578d13c3965bd693bb089a817582070d778bffc96674b1425c1b5089a
 
-CLI: R93\Generar-ACGC-R93.exe --help
+CLI: R94\Generar-ACGC-R94.exe --help
 Port & HD: EstudioCases · Unofficial fan project
-Credits: R93\CREDITOS.txt · R93\licencias · Lucide.LICENSE
+Credits: R94\CREDITOS.txt · R94\licencias · Lucide.LICENSE
 https://github.com/EstudioCases/Animal-Crossing-Ps3-Port

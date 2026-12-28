@@ -18,9 +18,9 @@ using System.Xml.Linq;
 using Microsoft.Win32;
 using Shape = System.Windows.Shapes.Path;
 
-[assembly: AssemblyTitle("EstudioCases | R93")]
+[assembly: AssemblyTitle("EstudioCases | R94")]
 [assembly: AssemblyCompany("EstudioCases")]
-[assembly: AssemblyProduct("EstudioCases R93 PKG Builder")]
+[assembly: AssemblyProduct("EstudioCases R94 PKG Builder")]
 [assembly: AssemblyVersion("1.0.0.0")]
 [assembly: AssemblyFileVersion("1.0.0.0")]
 

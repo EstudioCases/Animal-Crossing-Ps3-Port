@@ -1,4 +1,4 @@
-"""Wrap the authorized, immutable R93 CLI kit. Not needed to use the Windows GUI."""
+"""Wrap the authorized, immutable R94 CLI kit. Not needed to use the Windows GUI."""
 import argparse
 import hashlib
 import json
@@ -8,9 +8,9 @@ from zipfile import ZipFile, ZipInfo, ZIP_STORED, ZIP_DEFLATED
 
 
 ROOT = Path(__file__).resolve().parent
-CLI_ZIP = "c19ef7d4aede9ebec80242973aad109f79cbf85ed0e42fd8e7c33b96304ddfc4"
-LAUNCHER = "EstudioCases-R93.exe"
-NAME = "EstudioCases-ACGC-PS3-R93-Windows-x64.zip"
+CLI_ZIP = "88f67d2e325a905360a33c5e0db5d7733c5fa8b34286c21b8eba0ce50cdc9e33"
+LAUNCHER = "EstudioCases-R94.exe"
+NAME = "EstudioCases-ACGC-PS3-R94-Windows-x64.zip"
 
 
 def digest(path):
@@ -25,7 +25,7 @@ def add(archive, name, data, hashes):
         raise ValueError(name)
     info = ZipInfo(name, (2026, 12, 20, 0, 0, 0))
     info.create_system = 0
-    store = name in ("R93/Generar-ACGC-R93.exe", "R93/R93.recursos")
+    store = name in ("R94/Generar-ACGC-R94.exe", "R94/R94.recursos")
     archive.writestr(info, data, compress_type=ZIP_STORED if store else ZIP_DEFLATED, compresslevel=None if store else 9)
     hashes[name] = hashlib.sha256(data).hexdigest()
 
@@ -37,7 +37,7 @@ def main():
     parser.add_argument("--launcher", type=Path, default=ROOT / "build" / LAUNCHER)
     args = parser.parse_args()
     if digest(args.original) != CLI_ZIP:
-        parser.error("Expected the audited R93 Windows x64 two-ISO kit.")
+        parser.error("Expected the audited R94 Windows x64 two-ISO kit.")
     args.out.mkdir(parents=True, exist_ok=True)
     if any((args.out / n).exists() for n in (NAME, NAME+".sha256")):
         parser.error("Refusing to overwrite an existing package.")
@@ -50,7 +50,7 @@ def main():
             add(archive, "START.txt", guide.encode("utf-8-sig"), hashes)
             add(archive, "Lucide.LICENSE", (ROOT / "Lucide.LICENSE").read_bytes(), hashes)
             for entry in source.namelist():
-                add(archive, "R93/" + entry, source.read(entry), hashes)
+                add(archive, "R94/" + entry, source.read(entry), hashes)
             sums = "".join(f"{h}  {name}\n" for name,h in sorted(hashes.items()))
             add(archive, "SHA256SUMS.txt", sums.encode("ascii"), hashes)
         with ZipFile(target) as check:
@@ -59,8 +59,8 @@ def main():
             for name, value in hashes.items():
                 if hashlib.sha256(check.read(name)).hexdigest() != value:
                     raise ValueError(name)
-            audit = json.loads(check.read("R93/auditoria.json"))
-            if hashes["R93/R93.recursos"] != audit["resources_sha256"]:
+            audit = json.loads(check.read("R94/auditoria.json"))
+            if hashes["R94/R94.recursos"] != audit["resources_sha256"]:
                 raise ValueError("Resources changed")
         sha = digest(target)
         target.rename(args.out/NAME)

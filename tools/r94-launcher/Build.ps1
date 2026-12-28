@@ -23,7 +23,7 @@ foreach ($lib in 'mscorlib','System','System.Core','System.Xml','System.Xml.Linq
 }
 Push-Location $PSScriptRoot
 try {
-    $exe = Join-Path $Output 'EstudioCases-R93.exe'
+    $exe = Join-Path $Output 'EstudioCases-R94.exe'
     $icon = Join-Path $Output 'app.ico'
     & powershell.exe -STA -NoProfile -ExecutionPolicy Bypass -File .\MakeIcon.ps1 -OutputPath $icon
     if ($LASTEXITCODE) { throw 'Icon compilation failed.' }

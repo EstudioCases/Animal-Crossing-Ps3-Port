@@ -1,0 +1,38 @@
+diff --git a/src/game/m_hand_ovl.c b/src/game/m_hand_ovl.c
+index 50b858e..724dedc 100644
+--- a/src/game/m_hand_ovl.c
++++ b/src/game/m_hand_ovl.c
+@@ -14,2 +14,5 @@
+ #include "m_rcp.h"
++#ifdef TARGET_PS3
++#include "gx_widescreen.h"
++#endif
+
+@@ -922,2 +925,11 @@ static void mHD_draw_original(Submenu* submenu, GRAPH* graph, f32* pos) {
+
++#ifdef TARGET_PS3
++/* The PS3 projection already scales the hand inside its 64-pixel viewport.
++ * Match its center to the orthographic slots without scaling the held icon. */
++static f32 mHD_view_units_x;
++#define mHD_VIEW_X(x) ((x) * mHD_view_units_x + (160.0f - 16.0f) * 4.0f)
++#else
++#define mHD_VIEW_X(x) ((((x) + 160.0f) - 4.0f - 12.0f) * 4.0f)
++#endif
++
+ static void mHD_hand_shape_draw(Submenu* submenu, GAME* game, int shadow_flag) {
+@@ -990,3 +1002,3 @@ static void mHD_hand_ovl_draw(Submenu* submenu, GAME* game) {
+         Matrix_push();
+-        submenu->overlay->change_view_proc(graph, 80.0f, 0.0f, ((target_pos[0] + 160.0f) - 4.0f - 12.0f) * 4.0f,
++        submenu->overlay->change_view_proc(graph, 80.0f, 0.0f, mHD_VIEW_X(target_pos[0]),
+                                            (120.0f - target_pos[1] + 4.0f - 20.0f) * 4.0f, 0, 64, 64);
+@@ -1033,3 +1045,3 @@ static void mHD_hand_ovl_draw(Submenu* submenu, GAME* game) {
+         Matrix_push();
+-        submenu->overlay->change_view_proc(graph, 80.0f, 0.0f, ((target_pos[0] + 160.0f) - 4.0f - 12.0f) * 4.0f,
++        submenu->overlay->change_view_proc(graph, 80.0f, 0.0f, mHD_VIEW_X(target_pos[0]),
+                                            (120.0f - target_pos[1] + 4.0f - 20.0f) * 4.0f, 0, 64, 64);
+@@ -1060,2 +1072,5 @@ extern void mHD_hand_ovl_construct(Submenu* submenu) {
+
++#ifdef TARGET_PS3
++    mHD_view_units_x = 4.0f / ps3_gx_widescreen_cull_x();
++#endif
+     mem_clear((u8*)&hand_ovl_data, sizeof(mHD_Ovl_c), 0);

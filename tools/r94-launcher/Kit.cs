@@ -87,13 +87,13 @@ namespace EstudioCases
 
     sealed class Kit
     {
-        internal const string Program = "Generar-ACGC-R93.exe";
-        internal const string Data = "R93.recursos";
-        internal const string Output = "ACGCPS3-R93.pkg";
-        internal const string Result = "fb9c81cfc614af54a90239268674b4d69bff77b0c64d59fa171ca388fe44ce4a";
-        internal const long PackageSize = 1008772976;
-        const string ProgramHash = "8ababae91c53625514182e7c2fb45c9c83554b0ccfd891b4f6c413948f2eb274";
-        const string DataHash = "a269c0be144d5719ee913327799dbc0ad7d475ce98a26f14c55d9255ecaa8239";
+        internal const string Program = "Generar-ACGC-R94.exe";
+        internal const string Data = "R94.recursos";
+        internal const string Output = "ACGCPS3-R94.pkg";
+        internal const string Result = "e296ab6578d13c3965bd693bb089a817582070d778bffc96674b1425c1b5089a";
+        internal const long PackageSize = 1008773040;
+        const string ProgramHash = "f35512cc12b6a026738c9d898b8d91ab67b7f996a7475783459f145414ecd4c3";
+        const string DataHash = "2af3d9b97f6bc32e28b8a0e52c1805f18da8cedc8b1683422884d51571eaca87";
         const string CoverHash = "5c671c32eb80b11b85fa7b99a9970270b1b55f51c1f6c2932baba214a9a9b220";
         const string BrandHash = "bbe1376670e2ff58c4390d1260c9f8e7212d18a1a32121f384029ebe4b86f047";
         readonly string engine;
@@ -102,7 +102,7 @@ namespace EstudioCases
 
         public Kit(string root)
         {
-            string sub = Path.Combine(root, "R93");
+            string sub = Path.Combine(root, "R94");
             folder = File.Exists(Path.Combine(sub, Program)) || File.Exists(Path.Combine(sub, Data)) ? sub : root;
             engine = Path.Combine(folder, Program);
             data = Path.Combine(folder, Data);
@@ -135,7 +135,7 @@ namespace EstudioCases
             RequireFiles();
             using (var input = File.OpenRead(data))
             {
-                Validate(input, 73574684, DataHash, "badKit", CancellationToken.None);
+                Validate(input, 73574457, DataHash, "badKit", CancellationToken.None);
                 using (var zip = new ZipArchive(input, ZipArchiveMode.Read))
                 {
                     return new[]{ CoverHash, BrandHash }.Select(key => {
@@ -176,7 +176,7 @@ namespace EstudioCases
         {
             if (line.Contains("2 GB")) return "space";
             if (line.Contains("sobrescribe")) return "exists";
-            if (line.Contains("R93.recursos") || line.Contains("Recursos incompatibles")) return "badKit";
+            if (line.Contains("R94.recursos") || line.Contains("Recursos incompatibles")) return "badKit";
             if (line.Contains("revision o volcado") || line.Contains("ISO/GCM"))
                 return lastStep == 8 ? "badUSA" : lastStep == 9 ? "badPAL" : "checksum";
             if (line.Contains("Permission denied") || line.Contains("WinError 5")) return "destination";
@@ -238,8 +238,8 @@ namespace EstudioCases
             using (var exe = File.OpenRead(engine))
             using (var blob = File.OpenRead(data))
             {
-                Validate(exe, 8409463, ProgramHash, "badKit", token);
-                Validate(blob, 73574684, DataHash, "badKit", token);
+                Validate(exe, 8408315, ProgramHash, "badKit", token);
+                Validate(blob, 73574457, DataHash, "badKit", token);
                 // The pinned CLI validates both complete disc hashes in phase 2.
                 // Keep both files open read-only until it finishes using them.
                 using (var usa = File.OpenRead(discs[0].FileName))

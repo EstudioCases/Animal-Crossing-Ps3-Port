@@ -53,7 +53,7 @@ namespace EstudioCases
         [STAThread]
         public static int Main(string[] args)
         {
-            string dir = Path.Combine(Path.GetTempPath(), "R93-test-" + Guid.NewGuid().ToString("N"));
+            string dir = Path.Combine(Path.GetTempPath(), "R94-test-" + Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(dir);
             try
             {
@@ -94,11 +94,11 @@ namespace EstudioCases
                     Directory.CreateDirectory(args[1]);
                     app.ShowArt(new Kit(args[0]).Artwork());
                 }
-                app.Element<TextBlock>("FilePath").Text = "ACGCPS3-R93.pkg";
+                app.Element<TextBlock>("FilePath").Text = "ACGCPS3-R94.pkg";
                 foreach (string lang in App.Languages.Keys)
                 {
                     app.SetLanguage(lang);
-                    app.Element<TextBlock>("FilePath").Text = @"C:\Games\Animal Crossing\ACGCPS3-R93.pkg";
+                    app.Element<TextBlock>("FilePath").Text = @"C:\Games\Animal Crossing\ACGCPS3-R94.pkg";
                     Assert(!app.Element<Button>("Action").IsEnabled, "empty inputs");
                     Render(app, args.Length == 2 ? Path.Combine(args[1], lang + ".png") : null, 728);
                     Render(app, null, 598);
