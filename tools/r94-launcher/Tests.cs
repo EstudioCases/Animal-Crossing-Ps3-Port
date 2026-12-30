@@ -33,7 +33,7 @@ namespace EstudioCases
             content.Arrange(new Rect(0, 0, width, height));
             content.UpdateLayout();
             Assert(height < 760 && height > 370, "Unexpected window height " + height);
-            foreach (var id in new [] { "ActionText", "USPickText", "PALPickText", "LanguageText", "SaveText" })
+            foreach (var id in new [] { "ActionText", "USPickText", "PALPickText", "LanguageText", "SaveText", "CfwName", "HenName" })
             {
                 var button = app.Element<TextBlock>(id);
                 var text = new FormattedText(button.Text, System.Globalization.CultureInfo.InvariantCulture,
@@ -82,6 +82,14 @@ namespace EstudioCases
                 File.WriteAllBytes(Path.Combine(dir, Kit.Program), new byte[1]);
                 File.WriteAllBytes(Path.Combine(dir, Kit.Data), new byte[1]);
                 Reject("badKit", () => new Kit(dir).Artwork());
+                Reject("badHen", () => new Kit(dir, true).Artwork());
+                Assert(Kit.EngineError("Falta " + Kit.HenData, 1) == "badHen", "Missing add-on");
+                File.WriteAllBytes(Path.Combine(dir, Kit.HenProgram), new byte[1]);
+                Reject("badHen", () => new Kit(dir, true).Artwork());
+                File.WriteAllBytes(Path.Combine(dir, Kit.HenData), new byte[1]);
+                Reject("badHen", () => new Kit(dir, true).Generate(null, Path.Combine(dir, Kit.HenOutput), null, CancellationToken.None));
+                Assert(Kit.HenOutput != Kit.Output && Kit.HenResult != Kit.Result, "Two distinct profiles");
+                Assert(!App.Strings.Values.Any(row => row.Attributes().Any(a => a.Value.Contains("R93"))), "Removed legacy labels");
                 Reject("badOutput", () => Kit.CheckOutput(file));
                 string old = Path.Combine(dir, Kit.Output);
                 File.WriteAllText(old, "old");
@@ -89,6 +97,14 @@ namespace EstudioCases
                 Assert(App.UnusedPath(dir) != old && File.ReadAllText(old) == "old", "overwrite");
                 File.Delete(old);
                 var app = new App(dir, "es-ES");
+                Assert(app.Element<RadioButton>("Cfw").IsChecked == true, "Default CFW");
+                string oldHen = Path.Combine(dir, Kit.HenOutput);
+                File.WriteAllText(oldHen, "old-HEN");
+                app.Element<RadioButton>("Hen").IsChecked = true;
+                Assert(app.Element<TextBlock>("FilePath").Text == App.UnusedPath(dir, Kit.HenOutput)
+                    && File.ReadAllText(oldHen) == "old-HEN", "HEN output collision");
+                app.Element<RadioButton>("Cfw").IsChecked = true;
+                File.Delete(oldHen);
                 if (args.Length == 2)
                 {
                     Directory.CreateDirectory(args[1]);
@@ -102,6 +118,19 @@ namespace EstudioCases
                     Assert(!app.Element<Button>("Action").IsEnabled, "empty inputs");
                     Render(app, args.Length == 2 ? Path.Combine(args[1], lang + ".png") : null, 728);
                     Render(app, null, 598);
+                    app.Element<RadioButton>("Hen").IsChecked = true;
+                    app.SetLanguage(lang);
+                    Assert(app.Element<TextBlock>("FilePath").Text == Path.Combine(dir,Kit.HenOutput), "HEN target");
+                    Assert(app.Element<TextBlock>("VersionNote").Text == (string)App.Strings["henNote"].Attribute(lang), lang);
+                    Assert(app.Element<TextBox>("Digest").Text.EndsWith(Kit.HenResult), "HEN hash");
+                    Assert(app.Element<TextBlock>("HenName").Text == "HEN R94", "HEN label");
+                    Assert(app.Element<TextBlock>("VersionNote").Text.Contains("RSX"), "HEN description");
+                    app.Element<TextBlock>("FilePath").Text = Path.Combine(@"C:\Games\Animal Crossing", Kit.HenOutput);
+                    Render(app, args.Length == 2 ? Path.Combine(args[1], lang + "-hen.png") : null, 728);
+                    Render(app, null, 598);
+                    app.Element<RadioButton>("Cfw").IsChecked = true;
+                    Assert(app.Element<TextBlock>("FilePath").Text == Path.Combine(dir,Kit.Output), "CFW target");
+                    Assert(app.Element<TextBox>("Digest").Text.EndsWith(Kit.Result), "CFW hash");
                     app.Choose(new[]{file});
                     Assert(app.Element<TextBlock>("Status").Text == (string)App.Strings["discSize"].Attribute(lang), lang);
                     app.Element<Button>("PALClear").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));

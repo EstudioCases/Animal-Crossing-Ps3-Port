@@ -1,38 +1,58 @@
-EstudioCases  /  Animal Crossing · PS3 R94
-==========================================
+EstudioCases | Animal Crossing PS3 | R94.1
 
 ESPAÑOL
-Extrae el ZIP entero. Abre EstudioCases-R94.exe y deja la carpeta R94 a su lado.
-Arrastra tus dos ISO originales a la ventana y pulsa «Crear PKG».
-Puedes elegir dónde guardar el archivo. El idioma del juego depende de la PS3.
+Extrae el ZIP completo en una carpeta nueva. Deja R94 junto a EstudioCases-R94.exe.
+Abre el EXE, arrastra las dos ISO, selecciona el perfil y pulsa «Crear PKG».
+CFW / RPCS3 genera la R94 original. HEN R94 incluye el mismo ajuste del cursor
+y 72 shaders RSX precompilados. Comparación en RPCS3, no en una consola HEN.
+Ambos perfiles usan ACGC00001. Instalar uno puede sustituir al otro.
+Conserva el paquete anterior y haz una copia de tus partidas.
 
 ENGLISH
-Extract the entire ZIP. Open EstudioCases-R94.exe with the R94 folder beside it.
-Drop both of your original disc images into the window and select "Build PKG".
-Choose where to save the file. The game language follows the PS3 settings.
+Extract the entire ZIP into a new folder. Keep R94 next to EstudioCases-R94.exe.
+Open the EXE, drop both ISOs, choose your profile and select "Build PKG".
+CFW / RPCS3 builds the original R94. HEN R94 includes the same cursor fix
+and 72 precompiled RSX shaders. Compared in RPCS3, not on HEN hardware.
+Both profiles use ACGC00001. Installing one can replace the other.
+Keep your previous package and back up your saves.
 
 FRANÇAIS
-Extrayez tout le ZIP. Ouvrez EstudioCases-R94.exe en laissant le dossier R94 à côté.
-Déposez vos deux ISO originales dans la fenêtre et cliquez sur « Créer le PKG ».
-Choisissez la destination. Le jeu utilise la langue de la PS3.
+Extrayez le ZIP complet dans un nouveau dossier. Gardez R94 à côté d’EstudioCases-R94.exe.
+Ouvrez l’EXE, déposez les deux ISO, choisissez le profil et cliquez sur « Créer le PKG ».
+CFW / RPCS3 génère la R94 d’origine. HEN R94 inclut la même correction du curseur
+et 72 shaders RSX précompilés. Comparaison dans RPCS3, pas sur console HEN.
+Les deux profils utilisent ACGC00001. L’installation peut remplacer l’autre version.
+Conservez votre ancien PKG et faites une copie de vos sauvegardes.
 
 DEUTSCH
-Das ZIP vollständig entpacken. Den Ordner R94 neben EstudioCases-R94.exe belassen.
-Die EXE öffnen, beide Original-ISOs ins Fenster ziehen und „PKG erstellen“ wählen.
-Der Speicherort ist frei wählbar. Das Spiel übernimmt die Sprache der PS3.
+Das ZIP in einen neuen Ordner entpacken. R94 neben EstudioCases-R94.exe belassen.
+EXE starten, beide ISOs hineinziehen, Profil wählen und „PKG erstellen“ anklicken.
+CFW / RPCS3 erstellt die originale R94. HEN R94 enthält dieselbe Zeigerkorrektur
+und 72 vorkompilierte RSX-Shader. Vergleich in RPCS3, nicht auf einer HEN-Konsole.
+Beide Profile nutzen ACGC00001. Die Installation kann die andere Version ersetzen.
+Das bisherige PKG aufbewahren und die Spielstände sichern.
 
 ITALIANO
-Estrai tutto lo ZIP. Apri EstudioCases-R94.exe lasciando la cartella R94 accanto.
-Trascina le due ISO originali nella finestra e seleziona «Crea PKG».
-Scegli dove salvare il file. Il gioco usa la lingua della PS3.
+Estrai tutto lo ZIP in una nuova cartella. Lascia R94 accanto a EstudioCases-R94.exe.
+Apri il programma, trascina le due ISO, scegli il profilo e seleziona «Crea PKG».
+CFW / RPCS3 crea la R94 originale. HEN R94 include la stessa correzione del cursore
+e 72 shader RSX precompilati. Confronto in RPCS3, non su console HEN.
+Entrambi i profili usano ACGC00001. L’installazione può sostituire l’altra versione.
+Conserva il PKG precedente e fai una copia dei salvataggi.
 
-Windows x64 · .NET Framework 4.8 · 2 GB
-GameCube ISO/GCM · USA GAFE01 + Europe GAFP01 · Rev. 0
+Windows x64 | .NET Framework 4.8 | 2 GB free per build
+GameCube ISO/GCM | USA GAFE01 + Europe GAFP01 | Rev. 0
 1 459 978 240 bytes / ISO
-ACGCPS3-R94.pkg · 1 008 773 040 bytes
-SHA-256: e296ab6578d13c3965bd693bb089a817582070d778bffc96674b1425c1b5089a
 
+CFW / RPCS3: ACGCPS3-R94.pkg | 1 008 773 040 bytes
+SHA-256: e296ab6578d13c3965bd693bb089a817582070d778bffc96674b1425c1b5089a
 CLI: R94\Generar-ACGC-R94.exe --help
-Port & HD: EstudioCases · Unofficial fan project
-Credits: R94\CREDITOS.txt · R94\licencias · Lucide.LICENSE
+
+HEN R94 (SDK development build):
+ACGCPS3-R94-HEN.pkg | 958 924 624 bytes
+SHA-256: e8e673ddd2c9f831b71987d50b63b5c4677ce886bbb52521c662215d405e76d1
+CLI: R94\Generar-R94-HEN.exe --help
+
+Port & HD: EstudioCases | Unofficial fan project
+Credits: R94\CREDITOS.txt | R94\licencias | Lucide.LICENSE
 https://github.com/EstudioCases/Animal-Crossing-Ps3-Port

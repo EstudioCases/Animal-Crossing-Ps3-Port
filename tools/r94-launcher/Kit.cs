@@ -90,21 +90,30 @@ namespace EstudioCases
         internal const string Program = "Generar-ACGC-R94.exe";
         internal const string Data = "R94.recursos";
         internal const string Output = "ACGCPS3-R94.pkg";
+        internal const string HenProgram = "Generar-R94-HEN.exe";
+        internal const string HenOutput = "ACGCPS3-R94-HEN.pkg";
+        internal const string HenData = "R94-HEN.recursos";
+        internal const string HenResult = "e8e673ddd2c9f831b71987d50b63b5c4677ce886bbb52521c662215d405e76d1";
+        internal const long HenSize = 958924624;
+        const string HenDataHash = "ecfbaf93f0b4cdbf6946f4cdeeace1da567671c402a4644b4ed12cfa65b90de1";
         internal const string Result = "e296ab6578d13c3965bd693bb089a817582070d778bffc96674b1425c1b5089a";
         internal const long PackageSize = 1008773040;
         const string ProgramHash = "f35512cc12b6a026738c9d898b8d91ab67b7f996a7475783459f145414ecd4c3";
+        const string HenProgramHash = "a3b850467df3d0b884c8ce3fd00818711f05aaf3498e7685f440e8717344e5f5";
         const string DataHash = "2af3d9b97f6bc32e28b8a0e52c1805f18da8cedc8b1683422884d51571eaca87";
         const string CoverHash = "5c671c32eb80b11b85fa7b99a9970270b1b55f51c1f6c2932baba214a9a9b220";
         const string BrandHash = "bbe1376670e2ff58c4390d1260c9f8e7212d18a1a32121f384029ebe4b86f047";
         readonly string engine;
         readonly string data;
         readonly string folder;
+        readonly bool hen;
 
-        public Kit(string root)
+        public Kit(string root, bool useHen = false)
         {
+            hen = useHen;
             string sub = Path.Combine(root, "R94");
             folder = File.Exists(Path.Combine(sub, Program)) || File.Exists(Path.Combine(sub, Data)) ? sub : root;
-            engine = Path.Combine(folder, Program);
+            engine = Path.Combine(folder, hen ? HenProgram : Program);
             data = Path.Combine(folder, Data);
         }
 
@@ -152,7 +161,9 @@ namespace EstudioCases
 
         void RequireFiles()
         {
-            if (!File.Exists(engine) || !File.Exists(data)) throw new KitError("missingKit");
+            if (!File.Exists(data)) throw new KitError("missingKit");
+            if (!File.Exists(engine)) throw new KitError(hen ? "badHen" : "missingKit");
+            if (hen && !File.Exists(Path.Combine(folder, HenData))) throw new KitError("badHen");
         }
 
         public static void CheckOutput(string path)
@@ -176,6 +187,7 @@ namespace EstudioCases
         {
             if (line.Contains("2 GB")) return "space";
             if (line.Contains("sobrescribe")) return "exists";
+            if (line.Contains(HenData)) return "badHen";
             if (line.Contains("R94.recursos") || line.Contains("Recursos incompatibles")) return "badKit";
             if (line.Contains("revision o volcado") || line.Contains("ISO/GCM"))
                 return lastStep == 8 ? "badUSA" : lastStep == 9 ? "badPAL" : "checksum";
@@ -237,9 +249,12 @@ namespace EstudioCases
             // Hold the verified binary and resources read-only throughout the child process.
             using (var exe = File.OpenRead(engine))
             using (var blob = File.OpenRead(data))
+            using (var addon = hen ? File.OpenRead(Path.Combine(folder, HenData)) : null)
             {
-                Validate(exe, 8408315, ProgramHash, "badKit", token);
+                if (hen) Validate(exe, 8410939, HenProgramHash, "badHen", token);
+                else Validate(exe, 8408315, ProgramHash, "badKit", token);
                 Validate(blob, 73574457, DataHash, "badKit", token);
+                if (hen) Validate(addon, 3234741, HenDataHash, "badHen", token);
                 // The pinned CLI validates both complete disc hashes in phase 2.
                 // Keep both files open read-only until it finishes using them.
                 using (var usa = File.OpenRead(discs[0].FileName))
@@ -259,7 +274,7 @@ namespace EstudioCases
                 Execute(discs, output, notify, token);
                 notify.Report(new ProgressInfo(7));
                 using (var result = File.OpenRead(output))
-                    Validate(result, PackageSize, Result, "verification", token);
+                    Validate(result, hen ? HenSize : PackageSize, hen ? HenResult : Result, "verification", token);
                 token.ThrowIfCancellationRequested();
                 // Same volume, atomic publish. File.Move refuses an existing file.
                 try { File.Move(output, target); }

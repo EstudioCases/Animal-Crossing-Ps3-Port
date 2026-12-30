@@ -21,8 +21,9 @@ using Shape = System.Windows.Shapes.Path;
 [assembly: AssemblyTitle("EstudioCases | R94")]
 [assembly: AssemblyCompany("EstudioCases")]
 [assembly: AssemblyProduct("EstudioCases R94 PKG Builder")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.94.1")]
+[assembly: AssemblyFileVersion("1.0.94.1")]
+[assembly: AssemblyInformationalVersion("R94.1")]
 
 namespace EstudioCases
 {
@@ -39,7 +40,8 @@ namespace EstudioCases
         readonly string[] prefix = { "US", "PAL" };
         internal readonly Window Window;
         string lang, target;
-        bool busy, completed, closing, renamed;
+        bool busy, completed, closing, renamed, hen;
+        string FileName { get { return hen ? Kit.HenOutput : Kit.Output; } }
         string issue, details;
         ProgressInfo progress = new ProgressInfo(0);
         CancellationTokenSource cancellation;
@@ -70,11 +72,11 @@ namespace EstudioCases
             control.ToolTip = label;
         }
 
-        internal static string UnusedPath(string folder)
+        internal static string UnusedPath(string folder, string fileName = Kit.Output)
         {
-            string path = Path.Combine(folder, Kit.Output);
+            string path = Path.Combine(folder, fileName);
             for (int i = 2; File.Exists(path) || Directory.Exists(path); i++)
-                path = Path.Combine(folder, Path.GetFileNameWithoutExtension(Kit.Output) + " (" + i + ").pkg");
+                path = Path.Combine(folder, Path.GetFileNameWithoutExtension(fileName) + " (" + i + ").pkg");
             return path;
         }
 
@@ -98,6 +100,8 @@ namespace EstudioCases
                 RequestCancel(true);
             };
             Element<Button>("Language").Click += ChooseLanguage;
+            Element<RadioButton>("Cfw").Checked += (s,e) => SelectMode(false);
+            Element<RadioButton>("Hen").Checked += (s,e) => SelectMode(true);
             for (int i = 0; i < 2; ++i)
             {
                 int slot = i;
@@ -187,13 +191,24 @@ namespace EstudioCases
 
         internal void SetLanguage(string locale) { lang = Locale(locale); Render(); }
 
+        void SelectMode(bool useHen)
+        {
+            if (busy || hen == useHen) return;
+            hen = useHen;
+            if (!completed) SetDefaultTarget();
+            Reset();
+            Render();
+        }
+
+        void SetDefaultTarget()
+        {
+            target = UnusedPath(Path.GetDirectoryName(target), FileName);
+            renamed = Path.GetFileName(target) != FileName;
+        }
+
         void Reset()
         {
-            if (completed)
-            {
-                target = UnusedPath(Path.GetDirectoryName(target));
-                renamed = Path.GetFileName(target) != Kit.Output;
-            }
+            if (completed) SetDefaultTarget();
             completed = false;
             issue = null;
             details = null;
@@ -290,7 +305,8 @@ namespace EstudioCases
             Render();
             try
             {
-                await Task.Run(() => kit.Generate(discs, target, updates, token), token);
+                var selected = hen ? new Kit(root, true) : kit;
+                await Task.Run(() => selected.Generate(discs, target, updates, token), token);
                 completed = true;
             }
             catch (Exception ex) { Fail(ex); }
@@ -311,6 +327,14 @@ namespace EstudioCases
             bool error = issue != null && issue != "cancelled" && !busy;
             Text("Heading", T("heading"));
             Text("Subtitle", T("subtitle"));
+            Text("Edition", hen ? "R94  /  HEN" : "PS3  /  R94");
+            Text("HenName", T("henLabel"));
+            Text("VersionNote", T(hen ? "henNote" : "cfwNote"));
+            Element<TextBlock>("VersionNote").Foreground = Brushes.DarkSlateGray;
+            Element<RadioButton>("Cfw").IsEnabled = !busy;
+            Element<RadioButton>("Hen").IsEnabled = !busy;
+            Accessible("Cfw", "CFW / RPCS3 · R94 · " + T("cfwNote"));
+            Accessible("Hen", T("henLabel") + " · " + T("henNote"));
             Text("LanguageText", Languages[lang]);
             Accessible("Language", T("language"));
             for (int i = 0; i < 2; ++i)
@@ -353,14 +377,14 @@ namespace EstudioCases
                 detail = step >= 1 && step <= 6 ?
                     string.Format(T("progress"), step) : "SHA-256";
             }
-            if (completed) { status = T("done"); detail = T("match"); }
+            if (completed) { status = T(hen ? "henDone" : "done"); detail = T(hen ? "henMatch" : "match"); }
             Text("Status", status);
             Text("Detail", detail);
             Element<TextBlock>("Detail").Visibility = detail == "" ? Visibility.Collapsed : Visibility.Visible;
             Element<Shape>("StatusIcon").Stroke = error ? Brushes.Firebrick : Brushes.SeaGreen;
             Icon("StatusIcon", error ? "circle-alert" : completed ? "package-check" : "shield-check");
             Element<TextBox>("Digest").Visibility = completed ? Visibility.Visible : Visibility.Collapsed;
-            Element<TextBox>("Digest").Text = "SHA-256   " + Kit.Result;
+            Element<TextBox>("Digest").Text = "SHA-256   " + (hen ? Kit.HenResult : Kit.Result);
             Element<Expander>("Details").Header = T("details");
             Element<Expander>("Details").Visibility = error && !string.IsNullOrEmpty(details) ?
                 Visibility.Visible : Visibility.Collapsed;
